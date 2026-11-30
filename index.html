@@ -147,6 +147,8 @@ a { color: inherit; }
   box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
 }
 .top-actions { display: flex; align-items: center; gap: 8px; }
+.teacher-pick { margin: 0; flex-wrap: wrap; width: fit-content; max-width: 100%; }
+.wait-box { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
 
 .btn {
   display: inline-flex;
@@ -1131,8 +1133,14 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
                 <input id="create-surname" maxlength="3" autocomplete="off" placeholder="Кон" style="width: 6rem" />
               </label>
             </div>
+            <div class="field" style="margin-bottom: 14px">
+              <span id="create-teacher-label">Твой педагог</span>
+              <div class="tabs teacher-pick" id="create-teacher" role="radiogroup" aria-labelledby="create-teacher-label">
+                <span class="note" style="margin: 4px 8px">Загружаю список…</span>
+              </div>
+            </div>
             <ul>
-              <li>Мы сразу выдадим тебе постоянный код участника из 8 знаков.</li>
+              <li>Мы сразу выдадим тебе постоянный код участника из 8 знаков. Курсы откроются, когда педагог подтвердит регистрацию.</li>
               <li>Имя и три буквы фамилии увидит педагог, а ещё они появятся в рейтинге учеников. Полную фамилию и почту не пиши.</li>
               <li>На сервере хранятся имя, три буквы фамилии, пройденные уровни, даты, очки и время занятий.</li>
               <li>Прогресс, который уже есть на этом компьютере, перейдёт в твой аккаунт.</li>
@@ -1147,6 +1155,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
         <div class="sub" style="max-width: 520px; margin: 0 auto; text-align: center">
           <h3 style="justify-content: center">Аккаунт создан</h3>
           <p>Это твой постоянный код участника. <b>Запиши его</b> — по нему ты войдёшь на любом компьютере, и весь прогресс будет на месте.</p>
+          <p id="created-wait"></p>
           <span class="big-code" id="created-code"></span>
           <div class="row" style="justify-content: center">
             <button class="btn btn-ghost" id="copy-code" type="button">Скопировать</button>
@@ -1230,12 +1239,16 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
   }
   const hasProgress = () => Object.keys(exportProgress()).length > 0;
 
+  // a new account waits for the teacher's approval; the value is the teacher's first name (kept outside "wdt:")
+  const PENDING_KEY = "cloud-pending";
+  const setPending = (found) => { if (found && found.approved === false) ls.set(PENDING_KEY, found.teacher || ""); else ls.del(PENDING_KEY); };
+
   function account() {
     const code = ls.get(CODE_KEY);
     if (!code) return null;
     let owner = null;
     try { owner = JSON.parse(ls.get(OWNER_KEY) || "null"); } catch {}
-    return { code, owner };
+    return { code, owner, pending: ls.get(PENDING_KEY) };
   }
 
   /* ── mascot ── */
@@ -1301,7 +1314,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
 
   function renderAccount() {
     const acc = account();
-    document.body.classList.toggle("guest", !acc);
+    document.body.classList.toggle("guest", !acc || acc.pending !== null);
     if (acc) $("consent").hidden = true;
     const top = $("top-account");
     const panel = $("account-panel");
@@ -1322,6 +1335,19 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
       hello.append("Твой код участника ");
       hello.append(el("span", "code", fmt(acc.code)));
       panel.append(hello);
+      if (acc.pending !== null) {
+        const box = el("div", "wait-box");
+        const note = el("p", "hello");
+        note.append("Ждём, пока ");
+        if (acc.pending) { note.append("педагог "); note.append(el("b", null, acc.pending)); }
+        else note.append("педагог");
+        note.append(" подтвердит регистрацию. Потом откроются курсы.");
+        const again = el("button", "btn btn-ghost btn-small", "Проверить");
+        again.type = "button";
+        again.addEventListener("click", () => checkApproval(true));
+        box.append(note, again);
+        panel.append(box);
+      }
       return;
     }
 
@@ -1356,6 +1382,28 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
     panel.append(note);
   }
 
+  async function checkApproval(manual) {
+    const acc = account();
+    if (!acc || acc.pending === null) return;
+    try {
+      const found = await rpc("load_progress", { p_code: acc.code });
+      if (!found) {
+        // the teacher rejected the sign-up: the account is gone
+        for (const k of [CODE_KEY, OWNER_KEY, PENDING_KEY]) ls.del(k);
+        renderAccount();
+        loadRating();
+        Pixel.say("Педагог не подтвердил регистрацию. Создай аккаунт заново и выбери своего педагога.", "sad");
+        return;
+      }
+      setPending(found);
+      renderAccount();
+      if (found.approved !== false) Pixel.say("Ура! Педагог подтвердил регистрацию — курсы открыты.", "happy", 3000);
+      else if (manual) Pixel.say("Пока не подтверждено. Загляни чуть позже.", "thinking", 2500);
+    } catch (err) {
+      if (manual) Pixel.say(/[а-я]/i.test(err.message) ? err.message : "Не получилось связаться с сервером.", "sad", 2500);
+    }
+  }
+
   async function signOut() {
     const acc = account();
     if (!acc) return;
@@ -1370,6 +1418,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
       if (!confirm("Не получилось сохранить последний прогресс на сервер. Если выйти сейчас, несохранённое пропадёт. Всё равно выйти?")) return;
     }
     for (const k of ls.keys()) if (k !== "theme" && (k.startsWith("wdt:") || k.startsWith("theory-read:") || k.startsWith("slide:") || LEGACY.includes(k))) ls.del(k);
+    ls.del(PENDING_KEY);
     renderAccount();
     loadRating();
     Pixel.say("Пока! Возвращайся — я сохранил твой прогресс.", "neutral", 2500);
@@ -1433,6 +1482,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
       for (const [k, v] of Object.entries(found.data || {})) if (isProgressKey(k) && typeof v === "string") ls.set(k, v);
       ls.set(CONSENT_KEY, "granted");
       ls.set(CODE_KEY, code);
+      setPending(found);
       if (found.name) ls.set(OWNER_KEY, JSON.stringify({ name: found.name, surname3: found.surname3 }));
       dlg.close();
       loginCode.value = "";
@@ -1451,10 +1501,42 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
   // student: create account
   const nameRe = /^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё -]{0,29}$/;
   const surRe = /^[A-Za-zА-Яа-яЁё]{3}$/;
+  let teachers = null;
+  let chosenTeacher = null;
+  function renderTeachers() {
+    const box = $("create-teacher");
+    box.innerHTML = "";
+    if (!teachers) {
+      const retry = el("button", "btn btn-ghost btn-small", "Список педагогов не загрузился — повторить");
+      retry.type = "button";
+      retry.addEventListener("click", loadTeachers);
+      box.append(retry);
+      return;
+    }
+    for (const t of teachers) {
+      const b = el("button", "tab", t.name);
+      b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-selected", String(t.id === chosenTeacher));
+      b.setAttribute("aria-checked", String(t.id === chosenTeacher));
+      b.addEventListener("click", () => { chosenTeacher = t.id; renderTeachers(); checkCreate(); });
+      box.append(b);
+    }
+  }
+  async function loadTeachers() {
+    try {
+      const r = await rpc("list_teachers", { p_code: null });
+      teachers = (r && r.teachers) || [];
+    } catch {
+      teachers = null;
+    }
+    renderTeachers();
+  }
+  loadTeachers();
   const createName = $("create-name");
   const createSur = $("create-surname");
   const checkCreate = () => {
-    $("create-btn").disabled = !createName.value.trim() || createSur.value.trim().length !== 3;
+    $("create-btn").disabled = !createName.value.trim() || createSur.value.trim().length !== 3 || !chosenTeacher;
     showMsg("create-msg");
   };
   createName.addEventListener("input", checkCreate);
@@ -1464,14 +1546,27 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
     const name = cap(createName.value), sur = cap(createSur.value);
     if (!nameRe.test(name)) return showMsg("create-msg", "Напиши имя буквами, например: Таня.");
     if (!surRe.test(sur)) return showMsg("create-msg", "Нужны ровно три первые буквы фамилии, например: Кон.");
+    if (!chosenTeacher) return showMsg("create-msg", "Выбери своего педагога.");
+    const teacher = teachers.find((t) => t.id === chosenTeacher);
     const btn = $("create-btn");
     btn.disabled = true;
     btn.textContent = "Создаю…";
     try {
-      const code = await rpc("create_participant", { p_name: name, p_surname3: sur, p_data: exportProgress() });
+      let code, waits = true;
+      try {
+        code = await rpc("create_participant", { p_name: name, p_surname3: sur, p_data: exportProgress(), p_teacher: chosenTeacher });
+      } catch (err) {
+        // the database is not updated yet: sign up the old way, no approval needed
+        if (!/ 404$/.test(err.message)) throw err;
+        code = await rpc("create_participant", { p_name: name, p_surname3: sur, p_data: exportProgress() });
+        waits = false;
+        if (code) rpc("set_teacher", { p_code: code, p_teacher: chosenTeacher }).catch(() => {});
+      }
       if (!code) throw new Error("no code");
       ls.set(CONSENT_KEY, "granted");
       ls.set(CODE_KEY, code);
+      if (waits) ls.set(PENDING_KEY, teacher ? teacher.name : "");
+      $("created-wait").textContent = waits ? "Курсы откроются, когда " + (teacher ? "педагог " + teacher.name : "педагог") + " подтвердит регистрацию — обычно на ближайшем занятии." : "";
       ls.set(OWNER_KEY, JSON.stringify({ name, surname3: sur }));
       $("created-code").textContent = fmt(code);
       showView("created");
@@ -1690,8 +1785,14 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
   /* ── courses open only after sign-in ── */
   document.querySelectorAll("#courses .card").forEach((card) =>
     card.addEventListener("click", (e) => {
-      if (account() || ls.get("admin-code")) return;
+      const acc = account();
+      if (ls.get("admin-code") || (acc && acc.pending === null)) return;
       e.preventDefault();
+      if (acc) {
+        checkApproval(true);
+        Pixel.say("Курсы откроются, когда педагог подтвердит регистрацию.", "thinking", 2500);
+        return;
+      }
       openAuth("student");
       Pixel.say("Сначала войди в аккаунт — так я сохраню твой прогресс.", "thinking", 2500);
     }),
@@ -1699,6 +1800,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
 
   /* ── start ── */
   renderAccount();
+  checkApproval(false);
   showConsent();
   const hash = location.hash;
   if (hash === "#rating") selectTab("rating");
