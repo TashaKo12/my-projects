@@ -1202,8 +1202,9 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
       headers: { apikey: KEY, "Content-Type": "application/json" },
       body: JSON.stringify(body || {}),
     });
-    if (!res.ok) throw new Error(fn + " " + res.status);
     const text = await res.text();
+    // the database blocks an address that tried too many wrong codes
+    if (!res.ok) throw new Error(text.includes("too many attempts") ? "Слишком много неверных кодов с этого интернета. Подожди 10 минут и попробуй снова." : fn + " " + res.status);
     return text ? JSON.parse(text) : null;
   }
 
