@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 490" width="810" height="490">
+<rect width="810" height="490" fill="#7fcfc4"/>
+<path d="M0 344H388V398A74 74 0 0 1 314 472H0Z" fill="#0f8f83"/>
+<circle cx="708" cy="404" r="112" fill="#97dad1"/>
+<path d="M612 0H810V8H650Q626 8 612 0Z" fill="#f59e0b"/>
+<g font-family="Manrope, Montserrat, Segoe UI, Arial, sans-serif" font-weight="800" fill="#fffaf8"><text x="52" y="104" font-size="62">Искра:</text><text x="52" y="172" font-size="50">почини робота</text></g>
+<path d="M108 372H60V250H214M318 250H470V372H232" fill="none" stroke="#fffaf8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108 372H60V250H214M318 250H470V372H232" fill="none" stroke="#f59e0b" stroke-width="5" stroke-dasharray="2 22" stroke-linecap="round"/>
+<rect x="108" y="338" width="112" height="68" rx="14" fill="#334155"/><rect x="176" y="338" width="44" height="68" rx="14" fill="#f59e0b"/><rect x="220" y="358" width="12" height="28" rx="4" fill="#fffaf8"/>
+<text x="126" y="386" font-size="40" font-weight="800" fill="#fffaf8" font-family="Arial, sans-serif">−</text><text x="186" y="386" font-size="38" font-weight="800" fill="#fffaf8" font-family="Arial, sans-serif">+</text>
+<circle cx="266" cy="250" r="72" fill="#fde047" opacity="0.45"/><circle cx="266" cy="250" r="50" fill="#fde047" stroke="#fffaf8" stroke-width="8"/><path d="M244 268l11-34 11 30 11-30 11 34" fill="none" stroke="#b45309" stroke-width="6" stroke-linejoin="round"/>
+<g transform="translate(556 150) scale(1.75)"><rect x="22" y="62" width="76" height="58" rx="12" fill="#f97316"/><rect x="32" y="74" width="56" height="10" rx="5" fill="#fed7aa"/><circle cx="40" cy="100" r="5" fill="#fde047"/><circle cx="56" cy="100" r="5" fill="#fde047" opacity="0.6"/><circle cx="40" cy="124" r="10" fill="#334155"/><circle cx="80" cy="124" r="10" fill="#334155"/><rect x="30" y="18" width="60" height="44" rx="10" fill="#fb923c"/><rect x="38" y="26" width="44" height="26" rx="8" fill="#1e293b"/><circle cx="51" cy="38" r="5" fill="#fde047"/><circle cx="69" cy="38" r="5" fill="#fde047"/><path d="M52 47h16" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/><rect x="56" y="6" width="8" height="12" rx="2" fill="#94a3b8"/><circle cx="60" cy="5" r="4" fill="#ef4444"/><rect x="10" y="70" width="12" height="30" rx="6" fill="#fb923c"/><rect x="98" y="70" width="12" height="26" rx="6" fill="#fb923c"/></g>
+<path fill="#fde047" d="M586 60l-34 50h22l-10 38 38-52h-23l13-36z"/><path fill="#fffaf8" d="M716 84Q720 106 742 110Q720 114 716 136Q712 114 690 110Q712 106 716 84Z"/>
+</svg>
