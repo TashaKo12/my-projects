@@ -1403,9 +1403,15 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
 
   pixel.addEventListener("click", () => Pixel.say("Ой! Щекотно. Давай лучше учиться!", "surprised", 1400));
 
-  /* ── theme (stored only if the visitor agreed to saving on the trainers) ── */
+  /* ── theme: the tab always remembers it (the trainers read it too), the browser — only with the consent ── */
   const root = document.documentElement;
-  if (ls.get(CONSENT_KEY) !== "denied" && ls.get("theme") === "light") root.classList.remove("dark");
+  const tabTheme = { get() { try { return sessionStorage.getItem("theme"); } catch { return null; } }, set(v) { try { sessionStorage.setItem("theme", v); } catch { /* blocked */ } } };
+  if ((tabTheme.get() || (ls.get(CONSENT_KEY) !== "denied" && ls.get("theme"))) === "light") root.classList.remove("dark");
+  // the visitor has agreed to saving (with the button or by signing in): the theme of this tab is kept too
+  function allowSaving() {
+    ls.set(CONSENT_KEY, "granted");
+    ls.set("theme", root.classList.contains("dark") ? "dark" : "light");
+  }
   const syncThemeIcon = () => {
     const dark = root.classList.contains("dark");
     $("theme").querySelector(".sun").style.display = dark ? "" : "none";
@@ -1413,8 +1419,9 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
   };
   syncThemeIcon();
   $("theme").addEventListener("click", () => {
-    root.classList.toggle("dark");
-    if (ls.get(CONSENT_KEY) === "granted") ls.set("theme", root.classList.contains("dark") ? "dark" : "light");
+    const now = root.classList.toggle("dark") ? "dark" : "light";
+    tabTheme.set(now);
+    if (ls.get(CONSENT_KEY) === "granted") ls.set("theme", now);
     syncThemeIcon();
   });
 
@@ -1626,7 +1633,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
       if (!found) throw new Error("Такой код не найден. Проверь, что он введён без ошибок.");
       for (const k of ls.keys()) if (isProgressKey(k)) ls.del(k);
       for (const [k, v] of Object.entries(found.data || {})) if (isProgressKey(k) && typeof v === "string") ls.set(k, v);
-      ls.set(CONSENT_KEY, "granted");
+      allowSaving();
       ls.set(CODE_KEY, code);
       setPending(found);
       setAccess(found);
@@ -1721,7 +1728,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
         }
       }
       if (!code) throw new Error("no code");
-      ls.set(CONSENT_KEY, "granted");
+      allowSaving();
       ls.set(CODE_KEY, code);
       if (waits) ls.set(PENDING_KEY, teacher ? teacher.name : "");
       // the stage opens its own courses right away (the database does the same)
@@ -1762,7 +1769,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
     try {
       const res = await rpc("admin_overview", { p_code: code });
       ls.set("admin-code", code);
-      ls.set(CONSENT_KEY, "granted");
+      allowSaving();
       if (res && res.admin) ls.set("admin-name", res.admin);
       location.href = TRAINER + "#/admin";
     } catch {
@@ -1933,8 +1940,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
     consentBox.hidden = !(ls.get(CONSENT_KEY) === null && !account() && !ls.get("admin-code"));
   }
   $("consent-yes").addEventListener("click", () => {
-    ls.set(CONSENT_KEY, "granted");
-    if (!root.classList.contains("dark")) ls.set("theme", "light");
+    allowSaving();
     consentBox.hidden = true;
   });
   $("consent-no").addEventListener("click", () => {
