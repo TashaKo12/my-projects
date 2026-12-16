@@ -1091,7 +1091,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
       <div class="dlg-head">
         <h2 id="stage-dlg-title">На какой ступени ты сейчас учишься?</h2>
       </div>
-      <p class="note">Выбери один раз — педагог увидит ответ и откроет тебе нужные курсы. Если сомневаешься, спроси педагога.</p>
+      <p class="note">Выбери один раз — и тебе откроются курсы твоей ступени. Если сомневаешься, спроси педагога.</p>
       <div class="stage-pick" id="stage-dlg-pick" role="radiogroup" aria-labelledby="stage-dlg-title"></div>
       <p class="msg err" id="stage-dlg-msg" hidden></p>
       <div class="row" style="margin-top: 14px">
@@ -1163,7 +1163,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
               <div class="stage-pick" id="create-stage" role="radiogroup" aria-labelledby="create-stage-label"></div>
             </div>
             <ul>
-              <li>Мы сразу выдадим тебе постоянный код участника из 8 знаков. Курсы откроются, когда педагог подтвердит регистрацию и откроет их тебе.</li>
+              <li>Мы сразу выдадим тебе постоянный код участника из 8 знаков. Когда педагог подтвердит регистрацию, откроются курсы твоей ступени.</li>
               <li>Имя и три буквы фамилии увидит педагог, а ещё они появятся в рейтинге учеников. Полную фамилию и почту не пиши.</li>
               <li>На сервере хранятся имя, три буквы фамилии, пройденные уровни, даты, очки и время занятий.</li>
               <li>Прогресс, который уже есть на этом компьютере, перейдёт в твой аккаунт.</li>
@@ -1268,9 +1268,9 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
 
   // stages and the courses the teacher opened (same ids as in the trainers, src/lib/courses.ts, and in the database)
   const STAGES = [
-    { n: 1, note: "игры с роботом Пикселем", courses: ["Тайна станции", "Остров загадок", "Клавиатура Пикселя"] },
-    { n: 2, note: "настоящие языки: HTML, CSS, JavaScript, Python", courses: ["Веб-разработка (1 и 2 курс)", "Python"] },
-    { n: 3, note: "8–11 классы и СПО: базы данных и SQL", courses: ["Программирование на SQL"] },
+    { n: 1, ids: ["quest", "logic", "keys"], note: "игры с роботом Пикселем", courses: ["Тайна станции", "Остров загадок", "Клавиатура Пикселя"] },
+    { n: 2, ids: ["web1", "web2", "python"], note: "настоящие языки: HTML, CSS, JavaScript, Python", courses: ["Веб-разработка (1 и 2 курс)", "Python"] },
+    { n: 3, ids: ["sql"], note: "8–11 классы и СПО: базы данных и SQL", courses: ["Программирование на SQL"] },
   ];
   // no key: the database is not updated yet, all courses stay open as before; "0" — the stage is not told yet
   const COURSES_KEY = "cloud-courses", STAGE_KEY = "cloud-stage";
@@ -1652,7 +1652,8 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
       ls.set(CONSENT_KEY, "granted");
       ls.set(CODE_KEY, code);
       if (waits) ls.set(PENDING_KEY, teacher ? teacher.name : "");
-      if (staged) setAccess({ stage: chosenStage, courses: [] });
+      // the stage opens its own courses right away (the database does the same)
+      if (staged) setAccess({ stage: chosenStage, courses: STAGES.find((st) => st.n === chosenStage).ids });
       $("created-wait").textContent = waits ? "Курсы откроются, когда " + (teacher ? "педагог " + teacher.name : "педагог") + " подтвердит регистрацию — обычно на ближайшем занятии." : "";
       ls.set(OWNER_KEY, JSON.stringify({ name, surname3: sur }));
       $("created-code").textContent = fmt(code);
@@ -1912,7 +1913,8 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
       await rpc("set_stage", { p_code: acc.code, p_stage: stagePicked });
       ls.set(STAGE_KEY, String(stagePicked));
       stageDlg.close();
-      Pixel.say("Спасибо! Педагог увидит, что ты на " + stagePicked + " ступени.", "happy", 2500);
+      await checkApproval(false); // the database opened the courses of the stage: show them
+      Pixel.say("Спасибо! Курсы " + stagePicked + " ступени открыты.", "happy", 2500);
     } catch (err) {
       showMsg("stage-dlg-msg", /[а-я]/i.test(err.message) ? err.message : "Не получилось сохранить. Проверь интернет и попробуй ещё раз.");
       $("stage-dlg-ok").disabled = false;
