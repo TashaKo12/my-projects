@@ -149,6 +149,17 @@ a { color: inherit; }
 .top-actions { display: flex; align-items: center; gap: 8px; }
 .teacher-pick { margin: 0; flex-wrap: wrap; width: fit-content; max-width: 100%; }
 .wait-box { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
+.stage-pick { display: grid; gap: 8px; }
+.stage-opt { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; padding: 10px 12px; border: 2px solid var(--border); border-radius: 12px; background: var(--field); color: inherit; font: inherit; cursor: pointer; }
+.stage-opt:hover { border-color: #a78bfa; }
+.stage-opt[aria-checked="true"] { border-color: var(--accent); background: var(--chip); }
+.stage-opt .stage-n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--chip); font-weight: 800; }
+.stage-opt[aria-checked="true"] .stage-n { background: var(--accent); color: #fff; }
+.stage-opt b { display: block; font-size: 14px; }
+.stage-opt small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.card.closed { opacity: 0.7; }
+body.guest .card .course-lock { display: none; }
+.card.closed .course-lock { display: inline-flex; }
 
 .btn {
   display: inline-flex;
@@ -856,12 +867,11 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
           <span class="stage-num">1</span>
           <div>
             <h2 class="stage-title">Программирование (1 ступень)</h2>
-            <p class="stage-note">Для 7–9 лет: игры с роботом Пикселем — алгоритмы, логика, клавиатура и свои игры.</p>
+            <p class="stage-note">Игры с роботом Пикселем — алгоритмы, логика, клавиатура и свои игры.</p>
           </div>
         </div>
         <div class="grid">
-        <a class="card" href="https://tashako12.github.io/web-dev-trainer/#/quest" style="--card-grad: linear-gradient(135deg, #7c3aed, #db2777); --card-glow: #e879f9">
-          <span class="status status-soon">Новое · для 7–9 лет</span>
+        <a class="card" data-course="quest" href="https://tashako12.github.io/web-dev-trainer/#/quest" style="--card-grad: linear-gradient(135deg, #7c3aed, #db2777); --card-glow: #e879f9">
           <img class="card-pic" src="images/courses/quest.png" alt="Тайна станции" width="810" height="490" loading="lazy" />
           <h2>Тайна станции</h2>
           <p>Игра-приключение: собирай программу из блоков, веди робота Пикселя по станции и разгадай, куда пропала Создательница.</p>
@@ -870,8 +880,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
           </span>
         </a>
 
-        <a class="card" href="https://tashako12.github.io/web-dev-trainer/#/logic" style="--card-grad: linear-gradient(135deg, #0ea5e9, #22c55e); --card-glow: #4ade80">
-          <span class="status status-soon">Новое · для 7–9 лет</span>
+        <a class="card" data-course="logic" href="https://tashako12.github.io/web-dev-trainer/#/logic" style="--card-grad: linear-gradient(135deg, #0ea5e9, #22c55e); --card-glow: #4ade80">
           <img class="card-pic" src="images/courses/logic.png" alt="Остров загадок" width="810" height="490" loading="lazy" />
           <h2>Остров загадок</h2>
           <p>Игра на логику: продолжи узор, найди лишнее, разберись с весами и выясни, кто где живёт. В конце — карта сокровищ.</p>
@@ -880,8 +889,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
           </span>
         </a>
 
-        <a class="card" href="https://tashako12.github.io/web-dev-trainer/#/keys" style="--card-grad: linear-gradient(135deg, #f59e0b, #ef4444); --card-glow: #fb923c">
-          <span class="status status-soon">Новое · для 7–9 лет</span>
+        <a class="card" data-course="keys" href="https://tashako12.github.io/web-dev-trainer/#/keys" style="--card-grad: linear-gradient(135deg, #f59e0b, #ef4444); --card-glow: #fb923c">
           <img class="card-pic" src="images/courses/keys.png" alt="Клавиатура Пикселя" width="810" height="490" loading="lazy" />
           <h2>Клавиатура Пикселя</h2>
           <p>Находи клавиши на настоящей клавиатуре и узнавай, что они делают: буквы, Enter, Backspace, Shift и полезные сочетания.</p>
@@ -891,11 +899,10 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
         </a>
 
         <a class="card" href="https://tashako12.github.io/web-dev-trainer/#/studio" style="--card-grad: linear-gradient(135deg, #7046ec, #ec4899); --card-glow: #c084fc">
-          <span class="status status-soon">Скоро · пока для педагога</span>
           <img class="card-pic" src="images/courses/studio.png" alt="Конструктор игр" width="810" height="490" loading="lazy" />
           <h2>Конструктор игр</h2>
           <p>Создай свою игру без кода: ставь объекты на сцену, рисуй персонажей, настраивай поведения и придумывай правила «если → то». Камера, уровни, очки — всё как в настоящем игровом движке.</p>
-          <span class="card-cta">Скоро откроется
+          <span class="card-cta">Открыть
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
         </a>
@@ -911,8 +918,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
           </div>
         </div>
         <div class="grid">
-        <a class="card" href="https://tashako12.github.io/web-dev-trainer/" style="--card-grad: linear-gradient(135deg, #6366f1, #0ea5e9); --card-glow: #38bdf8">
-          <span class="status status-ready">Готово</span>
+        <a class="card" data-course="web1 web2" href="https://tashako12.github.io/web-dev-trainer/" style="--card-grad: linear-gradient(135deg, #6366f1, #0ea5e9); --card-glow: #38bdf8">
           <img class="card-pic" src="images/courses/web.png" alt="Веб-разработка" width="810" height="490" loading="lazy" />
           <h2>Веб-разработка</h2>
           <p>37 интерактивных тренажёров: живые примеры, практика с проверкой и карточки «Верно или неверно».</p>
@@ -921,11 +927,10 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
           </span>
         </a>
 
-        <a class="card" href="https://tashako12.github.io/web-dev-trainer/#/python" style="--card-grad: linear-gradient(135deg, #10b981, #0ea5e9); --card-glow: #34d399">
-          <span class="status status-soon">В разработке</span>
+        <a class="card" data-course="python" href="https://tashako12.github.io/web-dev-trainer/#/python" style="--card-grad: linear-gradient(135deg, #10b981, #0ea5e9); --card-glow: #34d399">
           <img class="card-pic" src="images/courses/python.png" alt="Python" width="810" height="490" loading="lazy" />
           <h2>Python</h2>
-          <p>Игровые миссии с роботом Пикселем и живой терминал прямо в браузере. Новые темы появляются постепенно.</p>
+          <p>11 тем от print до функций: игровые миссии с роботом Пикселем, живой терминал прямо в браузере и задания с проверкой.</p>
           <span class="card-cta">Открыть курс
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
@@ -942,8 +947,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
           </div>
         </div>
         <div class="grid">
-        <a class="card" href="https://tashako12.github.io/web-dev-trainer/#/sql" style="--card-grad: linear-gradient(135deg, #0ea5e9, #4f46e5); --card-glow: #60a5fa">
-          <span class="status status-soon">Новое · модуль 1</span>
+        <a class="card" data-course="sql" href="https://tashako12.github.io/web-dev-trainer/#/sql" style="--card-grad: linear-gradient(135deg, #0ea5e9, #4f46e5); --card-glow: #60a5fa">
           <div class="card-pic card-pic-plain" aria-hidden="true"><span>SELECT * <small>FROM знания;</small></span></div>
           <h2>Программирование на SQL</h2>
           <p>Базы данных как у настоящих разработчиков: проектирование, типы данных, таблицы и CRUD. Все запросы выполняются по-настоящему прямо в браузере.</p>
@@ -1082,6 +1086,21 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
     </div>
   </div>
 
+  <dialog id="stage-dlg" aria-labelledby="stage-dlg-title">
+    <div class="dlg" style="max-width: 560px">
+      <div class="dlg-head">
+        <h2 id="stage-dlg-title">На какой ступени ты сейчас учишься?</h2>
+      </div>
+      <p class="note">Выбери один раз — педагог увидит ответ и откроет тебе нужные курсы. Если сомневаешься, спроси педагога.</p>
+      <div class="stage-pick" id="stage-dlg-pick" role="radiogroup" aria-labelledby="stage-dlg-title"></div>
+      <p class="msg err" id="stage-dlg-msg" hidden></p>
+      <div class="row" style="margin-top: 14px">
+        <button class="btn btn-main" id="stage-dlg-ok" type="button" disabled>Готово</button>
+        <button class="btn btn-ghost" id="stage-dlg-later" type="button">Позже</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="auth" aria-labelledby="auth-title">
     <div class="dlg">
       <div class="dlg-head">
@@ -1139,8 +1158,12 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
                 <span class="note" style="margin: 4px 8px">Загружаю список…</span>
               </div>
             </div>
+            <div class="field" style="margin-bottom: 14px">
+              <span id="create-stage-label">На какой ступени ты учишься</span>
+              <div class="stage-pick" id="create-stage" role="radiogroup" aria-labelledby="create-stage-label"></div>
+            </div>
             <ul>
-              <li>Мы сразу выдадим тебе постоянный код участника из 8 знаков. Курсы откроются, когда педагог подтвердит регистрацию.</li>
+              <li>Мы сразу выдадим тебе постоянный код участника из 8 знаков. Курсы откроются, когда педагог подтвердит регистрацию и откроет их тебе.</li>
               <li>Имя и три буквы фамилии увидит педагог, а ещё они появятся в рейтинге учеников. Полную фамилию и почту не пиши.</li>
               <li>На сервере хранятся имя, три буквы фамилии, пройденные уровни, даты, очки и время занятий.</li>
               <li>Прогресс, который уже есть на этом компьютере, перейдёт в твой аккаунт.</li>
@@ -1243,6 +1266,38 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
   const PENDING_KEY = "cloud-pending";
   const setPending = (found) => { if (found && found.approved === false) ls.set(PENDING_KEY, found.teacher || ""); else ls.del(PENDING_KEY); };
 
+  // stages and the courses the teacher opened (same ids as in the trainers, src/lib/courses.ts, and in the database)
+  const STAGES = [
+    { n: 1, note: "игры с роботом Пикселем", courses: ["Тайна станции", "Остров загадок", "Клавиатура Пикселя"] },
+    { n: 2, note: "настоящие языки: HTML, CSS, JavaScript, Python", courses: ["Веб-разработка (1 и 2 курс)", "Python"] },
+    { n: 3, note: "8–11 классы и СПО: базы данных и SQL", courses: ["Программирование на SQL"] },
+  ];
+  // no key: the database is not updated yet, all courses stay open as before; "0" — the stage is not told yet
+  const COURSES_KEY = "cloud-courses", STAGE_KEY = "cloud-stage";
+  function setAccess(found) {
+    if (found && Array.isArray(found.courses)) {
+      ls.set(COURSES_KEY, JSON.stringify(found.courses));
+      ls.set(STAGE_KEY, [1, 2, 3].includes(found.stage) ? String(found.stage) : "0");
+    } else { ls.del(COURSES_KEY); ls.del(STAGE_KEY); }
+  }
+  function openCourses() {
+    try { const v = JSON.parse(ls.get(COURSES_KEY) || "null"); return Array.isArray(v) ? v : null; } catch { return null; }
+  }
+  function renderStagePick(box, value, onPick) {
+    box.innerHTML = "";
+    for (const st of STAGES) {
+      const b = el("button", "stage-opt");
+      b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(value === st.n));
+      const text = el("span");
+      text.append(el("b", null, st.n + " ступень — " + st.courses.join(", ")), el("small", null, st.note));
+      b.append(el("span", "stage-n", String(st.n)), text);
+      b.addEventListener("click", () => onPick(st.n));
+      box.append(b);
+    }
+  }
+
   function account() {
     const code = ls.get(CODE_KEY);
     if (!code) return null;
@@ -1315,6 +1370,17 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
   function renderAccount() {
     const acc = account();
     document.body.classList.toggle("guest", !acc || acc.pending !== null);
+    // a card stays locked until the teacher opens its course to this student
+    const open = acc && acc.pending === null && !ls.get("admin-code") ? openCourses() : null;
+    document.querySelectorAll("#courses .card[data-course]").forEach((card) => {
+      if (!card.querySelector(".course-lock")) {
+        const lock = el("span", "lock course-lock", "Закрыто — откроет педагог");
+        lock.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>');
+        card.querySelector(".card-cta").before(lock);
+      }
+      card.classList.toggle("closed", !!open && !card.dataset.course.split(" ").some((c) => open.includes(c)));
+    });
+    askStage();
     if (acc) $("consent").hidden = true;
     const top = $("top-account");
     const panel = $("account-panel");
@@ -1384,18 +1450,24 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
 
   async function checkApproval(manual) {
     const acc = account();
-    if (!acc || acc.pending === null) return;
+    if (!acc) return;
+    if (acc.pending === null) {
+      // approved: only see whether the teacher opened or closed courses
+      try { const found = await rpc("load_progress", { p_code: acc.code }); if (found) { setAccess(found); renderAccount(); } } catch {}
+      return;
+    }
     try {
       const found = await rpc("load_progress", { p_code: acc.code });
       if (!found) {
         // the teacher rejected the sign-up: the account is gone
-        for (const k of [CODE_KEY, OWNER_KEY, PENDING_KEY]) ls.del(k);
+        for (const k of [CODE_KEY, OWNER_KEY, PENDING_KEY, COURSES_KEY, STAGE_KEY]) ls.del(k);
         renderAccount();
         loadRating();
         Pixel.say("Педагог не подтвердил регистрацию. Создай аккаунт заново и выбери своего педагога.", "sad");
         return;
       }
       setPending(found);
+      setAccess(found);
       renderAccount();
       if (found.approved !== false) Pixel.say("Ура! Педагог подтвердил регистрацию — курсы открыты.", "happy", 3000);
       else if (manual) Pixel.say("Пока не подтверждено. Загляни чуть позже.", "thinking", 2500);
@@ -1419,6 +1491,8 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
     }
     for (const k of ls.keys()) if (k !== "theme" && (k.startsWith("wdt:") || k.startsWith("theory-read:") || k.startsWith("slide:") || LEGACY.includes(k))) ls.del(k);
     ls.del(PENDING_KEY);
+    ls.del(COURSES_KEY);
+    ls.del(STAGE_KEY);
     renderAccount();
     loadRating();
     Pixel.say("Пока! Возвращайся — я сохранил твой прогресс.", "neutral", 2500);
@@ -1483,6 +1557,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
       ls.set(CONSENT_KEY, "granted");
       ls.set(CODE_KEY, code);
       setPending(found);
+      setAccess(found);
       if (found.name) ls.set(OWNER_KEY, JSON.stringify({ name: found.name, surname3: found.surname3 }));
       dlg.close();
       loginCode.value = "";
@@ -1503,6 +1578,8 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
   const surRe = /^[A-Za-zА-Яа-яЁё]{3}$/;
   let teachers = null;
   let chosenTeacher = null;
+  let chosenStage = null;
+  const drawCreateStage = () => renderStagePick($("create-stage"), chosenStage, (n) => { chosenStage = n; drawCreateStage(); checkCreate(); });
   function renderTeachers() {
     const box = $("create-teacher");
     box.innerHTML = "";
@@ -1536,9 +1613,10 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
   const createName = $("create-name");
   const createSur = $("create-surname");
   const checkCreate = () => {
-    $("create-btn").disabled = !createName.value.trim() || createSur.value.trim().length !== 3 || !chosenTeacher;
+    $("create-btn").disabled = !createName.value.trim() || createSur.value.trim().length !== 3 || !chosenTeacher || !chosenStage;
     showMsg("create-msg");
   };
+  drawCreateStage();
   createName.addEventListener("input", checkCreate);
   createSur.addEventListener("input", checkCreate);
   $("create-form").addEventListener("submit", async (e) => {
@@ -1547,25 +1625,34 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
     if (!nameRe.test(name)) return showMsg("create-msg", "Напиши имя буквами, например: Таня.");
     if (!surRe.test(sur)) return showMsg("create-msg", "Нужны ровно три первые буквы фамилии, например: Кон.");
     if (!chosenTeacher) return showMsg("create-msg", "Выбери своего педагога.");
+    if (!chosenStage) return showMsg("create-msg", "Выбери свою ступень.");
     const teacher = teachers.find((t) => t.id === chosenTeacher);
     const btn = $("create-btn");
     btn.disabled = true;
     btn.textContent = "Создаю…";
     try {
-      let code, waits = true;
+      let code, waits = true, staged = true;
       try {
-        code = await rpc("create_participant", { p_name: name, p_surname3: sur, p_data: exportProgress(), p_teacher: chosenTeacher });
+        code = await rpc("create_participant", { p_name: name, p_surname3: sur, p_data: exportProgress(), p_teacher: chosenTeacher, p_stage: chosenStage });
       } catch (err) {
-        // the database is not updated yet: sign up the old way, no approval needed
         if (!/ 404$/.test(err.message)) throw err;
-        code = await rpc("create_participant", { p_name: name, p_surname3: sur, p_data: exportProgress() });
-        waits = false;
-        if (code) rpc("set_teacher", { p_code: code, p_teacher: chosenTeacher }).catch(() => {});
+        staged = false;
+        try {
+          // the database knows no stages yet: sign up with approval only
+          code = await rpc("create_participant", { p_name: name, p_surname3: sur, p_data: exportProgress(), p_teacher: chosenTeacher });
+        } catch (err2) {
+          // the database is not updated at all: sign up the old way, no approval needed
+          if (!/ 404$/.test(err2.message)) throw err2;
+          code = await rpc("create_participant", { p_name: name, p_surname3: sur, p_data: exportProgress() });
+          waits = false;
+          if (code) rpc("set_teacher", { p_code: code, p_teacher: chosenTeacher }).catch(() => {});
+        }
       }
       if (!code) throw new Error("no code");
       ls.set(CONSENT_KEY, "granted");
       ls.set(CODE_KEY, code);
       if (waits) ls.set(PENDING_KEY, teacher ? teacher.name : "");
+      if (staged) setAccess({ stage: chosenStage, courses: [] });
       $("created-wait").textContent = waits ? "Курсы откроются, когда " + (teacher ? "педагог " + teacher.name : "педагог") + " подтвердит регистрацию — обычно на ближайшем занятии." : "";
       ls.set(OWNER_KEY, JSON.stringify({ name, surname3: sur }));
       $("created-code").textContent = fmt(code);
@@ -1786,7 +1873,14 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
   document.querySelectorAll("#courses .card").forEach((card) =>
     card.addEventListener("click", (e) => {
       const acc = account();
-      if (ls.get("admin-code") || (acc && acc.pending === null)) return;
+      if (ls.get("admin-code")) return;
+      if (acc && acc.pending === null) {
+        if (!card.classList.contains("closed")) return;
+        e.preventDefault();
+        checkApproval(false);
+        Pixel.say("Этот курс пока закрыт — его откроет педагог. Твой прогресс на месте.", "thinking", 3000);
+        return;
+      }
       e.preventDefault();
       if (acc) {
         checkApproval(true);
@@ -1797,6 +1891,33 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
       Pixel.say("Сначала войди в аккаунт — так я сохраню твой прогресс.", "thinking", 2500);
     }),
   );
+
+  /* ── students who signed up before the stages: asked once ── */
+  const stageDlg = $("stage-dlg");
+  let stagePicked = null, stageLater = false;
+  const drawStageDlg = () => renderStagePick($("stage-dlg-pick"), stagePicked, (n) => { stagePicked = n; $("stage-dlg-ok").disabled = false; drawStageDlg(); });
+  function askStage() {
+    if (stageLater || stageDlg.open || dlg.open || !account() || ls.get("admin-code") || ls.get(STAGE_KEY) !== "0") return;
+    drawStageDlg();
+    stageDlg.showModal();
+  }
+  $("stage-dlg-later").addEventListener("click", () => { stageLater = true; stageDlg.close(); });
+  stageDlg.addEventListener("cancel", () => { stageLater = true; });
+  $("stage-dlg-ok").addEventListener("click", async () => {
+    const acc = account();
+    if (!acc || !stagePicked) return;
+    $("stage-dlg-ok").disabled = true;
+    showMsg("stage-dlg-msg");
+    try {
+      await rpc("set_stage", { p_code: acc.code, p_stage: stagePicked });
+      ls.set(STAGE_KEY, String(stagePicked));
+      stageDlg.close();
+      Pixel.say("Спасибо! Педагог увидит, что ты на " + stagePicked + " ступени.", "happy", 2500);
+    } catch (err) {
+      showMsg("stage-dlg-msg", /[а-я]/i.test(err.message) ? err.message : "Не получилось сохранить. Проверь интернет и попробуй ещё раз.");
+      $("stage-dlg-ok").disabled = false;
+    }
+  });
 
   /* ── start ── */
   renderAccount();
