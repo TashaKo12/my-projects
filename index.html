@@ -268,7 +268,7 @@ a { color: inherit; }
 .panel[hidden] { display: none; }
 
 /* ── stages of courses ── */
-.stage + .stage { margin-top: 44px; }
+.stage ~ .stage { margin-top: 44px; }
 .stage-head { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
 .stage-num {
   flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px;
@@ -757,7 +757,7 @@ html.dark .tab[aria-selected="true"] { background: #6d4aff; }
 .stage:nth-of-type(2) .stage-num { background: #8b5cf6; }
 .stage-title { font-size: 19px; font-weight: 700; }
 .stage-note { font-size: 14px; }
-.stage + .stage { margin-top: 36px; }
+.stage ~ .stage { margin-top: 36px; }
 
 /* course cards: a coloured picture on top, a white body under it */
 .grid { gap: 18px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
