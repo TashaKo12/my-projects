@@ -675,7 +675,7 @@ body.guest .card .lock { display: inline-flex; }
 
 /* ════════ «Лидер» style — the same look as inside the courses ════════ */
 :root {
-  --bg: #eef0f5;
+  --bg: linear-gradient(180deg, #f4f4fb 0%, #eff0f8 40%, #edf1f7 100%);
   --panel: #ffffff;
   --panel-solid: #ffffff;
   --border: #e6e7ee;
@@ -702,7 +702,15 @@ html.dark {
 }
 body { font-family: "Nunito Sans", "Nunito", system-ui, sans-serif; }
 h1, h2, h3, .brand-name, .stage-title, .tab { font-family: "Manrope", "Nunito Sans", system-ui, sans-serif; }
-html:not(.dark) .glow { display: none; }
+/* the light theme: the same soft spots as in the trainers */
+html:not(.dark) .glow span { opacity: 0.3; width: 34vmax; height: 34vmax; }
+html:not(.dark) .glow span:nth-child(1) { background: #a78bfa; }
+html:not(.dark) .glow span:nth-child(2) { background: #e879f9; opacity: 0.22; top: 22%; bottom: auto; }
+html:not(.dark) .glow span:nth-child(3) { background: #38bdf8; opacity: 0.24; top: auto; bottom: -14vmax; left: 22%; }
+html:not(.dark) .glow::after {
+  content: ""; position: absolute; right: 4%; bottom: -4vmax; width: 22vmax; height: 22vmax;
+  border-radius: 50%; background: #fcd34d; opacity: 0.28; filter: blur(80px);
+}
 
 .topbar { background: var(--panel-solid); backdrop-filter: none; }
 .brand { gap: 10px; }
