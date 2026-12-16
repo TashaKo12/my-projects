@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 490" width="810" height="490">
+<rect width="810" height="490" fill="#8ea7ef"/>
+<path d="M0 344H388V398A74 74 0 0 1 314 472H0Z" fill="#4a72e4"/>
+<circle cx="708" cy="404" r="112" fill="#a0b3f1"/>
+<path d="M612 0H810V8H650Q626 8 612 0Z" fill="#10b981"/>
+<g font-family="Manrope, Montserrat, Segoe UI, Arial, sans-serif" font-weight="800" fill="#fffaf8"><text x="52" y="104" font-size="58">Как появился</text><text x="52" y="172" font-size="58">интернет</text><text x="52" y="458" font-size="30">01</text><text x="118" y="458" font-size="30">10</text></g>
+<rect x="52" y="232" width="460" height="184" rx="32" fill="#fffaf8"/>
+<path d="M110 324L206 274" stroke="#b9c6f0" stroke-width="6"/><path d="M110 324L206 374" stroke="#b9c6f0" stroke-width="6"/><path d="M206 274L310 294" stroke="#b9c6f0" stroke-width="6"/><path d="M206 274L310 370" stroke="#b9c6f0" stroke-width="6"/><path d="M206 374L310 370" stroke="#b9c6f0" stroke-width="6"/><path d="M310 294L440 324" stroke="#b9c6f0" stroke-width="6"/><path d="M310 370L440 324" stroke="#b9c6f0" stroke-width="6"/><path d="M206 374L310 294" stroke="#b9c6f0" stroke-width="6"/><circle cx="110" cy="324" r="26" fill="#4d16c9"/><circle cx="206" cy="274" r="17" fill="#8ea7ef"/><circle cx="206" cy="374" r="17" fill="#8ea7ef"/><circle cx="310" cy="294" r="17" fill="#8ea7ef"/><circle cx="310" cy="370" r="17" fill="#8ea7ef"/><circle cx="440" cy="324" r="26" fill="#4d16c9"/><rect x="242" y="268" width="32" height="32" rx="7" fill="#10b981"/><text x="440" y="333" text-anchor="middle" font-size="26" fill="#fffaf8" font-family="Manrope, Montserrat, Segoe UI, Arial, sans-serif" font-weight="800">@</text>
+<rect x="212" y="416" width="68" height="64" rx="16" fill="#fffaf8"/>
+<path d="M234 438l-9 11 9 11M258 438l9 11-9 11M250 434l-8 30" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M326 464H378L402 438H470L490 464H538" fill="none" stroke="#dfe6fb" stroke-width="6"/>
+<circle cx="326" cy="464" r="10" fill="#4d16c9"/><circle cx="402" cy="438" r="9" fill="#fffaf8"/><circle cx="470" cy="438" r="9" fill="#10b981"/><circle cx="538" cy="464" r="10" fill="#fffaf8"/>
+<path d="M550 324H636M614 302L638 324L614 346" fill="none" stroke="#fffaf8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#fffaf8" d="M702 192Q707.44 220.56 736 226Q707.44 231.44 702 260Q696.56 231.44 668 226Q696.56 220.56 702 192Z"/><path fill="#10b981" d="M634 393Q637.36 410.64 655 414Q637.36 417.36 634 435Q630.64 417.36 613 414Q630.64 410.64 634 393Z"/>
+<path d="M758 250v24M746 262h24" stroke="#fffaf8" stroke-width="6"/>
+<circle cx="708" cy="394" r="46" fill="#fffaf8"/><g fill="none" stroke="#4d16c9" stroke-width="5"><circle cx="708" cy="394" r="30"/><ellipse cx="708" cy="394" rx="13" ry="30"/><path d="M678 394h60"/></g>
+</svg>
