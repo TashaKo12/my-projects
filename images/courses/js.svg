@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 490" width="810" height="490">
+<rect width="810" height="490" fill="#8ea7ef"/>
+<path d="M0 344H388V398A74 74 0 0 1 314 472H0Z" fill="#4a72e4"/>
+<circle cx="708" cy="404" r="112" fill="#a0b3f1"/>
+<path d="M612 0H810V8H650Q626 8 612 0Z" fill="#f59e0b"/>
+<g font-family="Manrope, Montserrat, Segoe UI, Arial, sans-serif" font-weight="800" fill="#fffaf8"><text x="52" y="104" font-size="58">JavaScript</text><text x="52" y="172" font-size="58">синтаксис</text><text x="52" y="458" font-size="30">01</text><text x="118" y="458" font-size="30">10</text></g>
+<rect x="52" y="232" width="460" height="184" rx="32" fill="#fffaf8"/>
+<g font-family="Fira Code, Consolas, monospace" font-weight="700" font-size="25" xml:space="preserve"><text x="90" y="292"><tspan fill="#4d16c9">let</tspan><tspan fill="#334155"> name = </tspan><tspan fill="#d97706">"Пиксель"</tspan><tspan fill="#334155">;</tspan></text><text x="90" y="336"><tspan fill="#4d16c9">if</tspan><tspan fill="#334155"> (name) {</tspan></text><text x="90" y="380"><tspan fill="#334155">  console.</tspan><tspan fill="#4a72e4">log</tspan><tspan fill="#334155">(name);</tspan></text></g>
+<rect x="212" y="416" width="68" height="64" rx="16" fill="#fffaf8"/>
+<path d="M234 438l-9 11 9 11M258 438l9 11-9 11M250 434l-8 30" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M326 464H378L402 438H470L490 464H538" fill="none" stroke="#dfe6fb" stroke-width="6"/>
+<circle cx="326" cy="464" r="10" fill="#4d16c9"/><circle cx="402" cy="438" r="9" fill="#fffaf8"/><circle cx="470" cy="438" r="9" fill="#f59e0b"/><circle cx="538" cy="464" r="10" fill="#fffaf8"/>
+<path d="M550 324H636M614 302L638 324L614 346" fill="none" stroke="#fffaf8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#fffaf8" d="M702 192Q707.44 220.56 736 226Q707.44 231.44 702 260Q696.56 231.44 668 226Q696.56 220.56 702 192Z"/><path fill="#f59e0b" d="M634 393Q637.36 410.64 655 414Q637.36 417.36 634 435Q630.64 417.36 613 414Q630.64 410.64 634 393Z"/>
+<path d="M758 250v24M746 262h24" stroke="#fffaf8" stroke-width="6"/>
+<rect x="660" y="346" width="96" height="96" rx="20" fill="#f7c948"/><text x="742" y="428" text-anchor="end" font-size="46" fill="#3b2f0b" font-family="Manrope, Montserrat, Segoe UI, Arial, sans-serif" font-weight="800">JS</text>
+</svg>

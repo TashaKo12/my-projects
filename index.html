@@ -968,7 +968,16 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
         <a class="card" data-course="python" href="https://tashako12.github.io/web-dev-trainer/#/python" style="--card-grad: linear-gradient(135deg, #10b981, #0ea5e9); --card-glow: #34d399">
           <img class="card-pic" src="images/courses/python.png" alt="Python" width="810" height="490" loading="lazy" />
           <h2>Python</h2>
-          <p>11 тем от print до функций: игровые миссии с роботом Пикселем, живой терминал прямо в браузере и задания с проверкой.</p>
+          <p>16 тем от print до словарей и библиотек: игровые миссии с роботом Пикселем, живой терминал прямо в браузере и задания с проверкой.</p>
+          <span class="card-cta">Открыть курс
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="card" data-course="js" href="https://tashako12.github.io/web-dev-trainer/#/js">
+          <img class="card-pic" src="images/courses/js.svg" alt="" width="810" height="490" loading="lazy" />
+          <h2>JavaScript: синтаксис</h2>
+          <p>Сам язык без HTML и веб-страниц: 16 тем от console.log до установки пакетов. Темы идут как в Python, их легко сравнивать.</p>
           <span class="card-cta">Открыть курс
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
@@ -1307,7 +1316,7 @@ dialog { max-height: calc((100vh - 32px) / var(--z)); }
   // stages and the courses the teacher opened (same ids as in the trainers, src/lib/courses.ts, and in the database)
   const STAGES = [
     { n: 1, ids: ["quest", "logic", "keys"], note: "игры с роботом Пикселем", courses: ["Тайна станции", "Остров загадок", "Клавиатура Пикселя"] },
-    { n: 2, ids: ["web1", "web2", "python"], note: "настоящие языки: HTML, CSS, JavaScript, Python", courses: ["Веб-разработка (1 и 2 курс)", "Python"] },
+    { n: 2, ids: ["web1", "web2", "python", "js"], note: "настоящие языки: HTML, CSS, JavaScript, Python", courses: ["Веб-разработка (1 и 2 курс)", "Python", "JavaScript"] },
     { n: 3, ids: ["sql"], note: "8–11 классы и СПО: базы данных и SQL", courses: ["Программирование на SQL"] },
   ];
   // no key: the database is not updated yet, all courses stay open as before; "0" — the stage is not told yet
